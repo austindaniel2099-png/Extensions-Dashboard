@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Extensions Dashboard</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="logo">
+        <div class="logo-icon">E</div>
+        <span>Extensions</span>
+      </div>
+
+      <div class="search-box">
+        <span>Extensions</span>
+        <button class="settings">⚙️</button>
+      </div>
+    </header>
+
+    <section class="controls">
+      <h1>Extensions List</h1>
+      <div class="filter-buttons">
+        <button class="filter active" data-filter="all">All</button>
+        <button class="filter" data-filter="active">Active</button>
+        <button class="filter" data-filter="inactive">Inactive</button>
+      </div>
+    </section>
+
+    <div class="grid">
+      <div class="card" data-active="true">
+        <div class="info">
+          <div class="icon bg1">DL</div>
+          <div>
+            <h3>DevLens</h3>
+            <p>
+              Quickly inspect page layouts and visualize element boundaries.
+            </p>
+          </div>
+        </div>
+        <div class="bottom">
+          <button class="remove">Remove</button>
+          <div class="toggle on"></div>
+        </div>
+      </div>
+
+      <div class="card" data-active="true">
+        <div class="info">
+          <div class="icon bg2">SS</div>
+          <div>
+            <h3>StyleSpy</h3>
+            <p>Instantly analyze and copy CSS from any webpage element.</p>
+          </div>
+        </div>
+        <div class="bottom">
+          <button class="remove">Remove</button>
+          <div class="toggle on"></div>
+        </div>
+      </div>
+
+      <div class="card" data-active="false">
+        <div class="info">
+          <div class="icon bg3">SB</div>
+          <div>
+            <h3>SpeedBoost</h3>
+            <p>Optimizes browser resource usage to accelerate page loading.</p>
+          </div>
+        </div>
+        <div class="bottom">
+          <button class="remove">Remove</button>
+          <div class="toggle"></div>
+        </div>
+      </div>
+
+      <!-- Add more cards if you want -->
+    </div>
+
+    <script>
+      // Toggle switch
+      document.querySelectorAll(".toggle").forEach((t) => {
+        t.addEventListener("click", () => {
+          t.classList.toggle("on");
+          const card = t.closest(".card");
+          const active = t.classList.contains("on");
+          card.dataset.active = active ? "true" : "false";
+        });
+      });
+
+      // Remove card
+      document.querySelectorAll(".remove").forEach((r) => {
+        r.addEventListener("click", () => {
+          r.closest(".card").remove();
+        });
+      });
+
+      // Filtering
+      const filterBtns = document.querySelectorAll(".filter");
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          filterBtns.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+
+          const filter = btn.dataset.filter;
+
+          document.querySelectorAll(".card").forEach((card) => {
+            const isActive = card.dataset.active === "true";
+
+            if (filter === "all") card.style.display = "block";
+            else if (filter === "active")
+              card.style.display = isActive ? "block" : "none";
+            else if (filter === "inactive")
+              card.style.display = !isActive ? "block" : "none";
+          });
+        });
+      });
+    </script>
+  </body>
+</html>
